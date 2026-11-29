@@ -28,3 +28,9 @@ ton.org
 tg.dev
 telesco.pe
 graph.org
+# Star Citizen / RSI
+starcitizen.com
+robertsspaceindustries.com
+cloudimperiumgames.com
+sc-cdn.net
+starcitizen.games
