@@ -48,3 +48,11 @@ account.robertsspaceindustries.com
 store.robertsspaceindustries.com
 forums.robertsspaceindustries.com
 spectrum.robertsspaceindustries.com
+robertsspaceindustries.com
+cloudimperiumgames.com
+starcitizen.com
+starcitizen.games
+sc-cdn.net
+sc.rsi.io
+star-citizen.su
+
