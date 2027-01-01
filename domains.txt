@@ -34,9 +34,9 @@ robertsspaceindustries.com
 cloudimperiumgames.com
 sc-cdn.net
 starcitizen.games
-*.cloudimperiumgames.com (http://cloudimperiumgames.com/)
-*.public.universe.robertsspaceindustries.com (http://public.universe.robertsspaceindustries.com/)
-*.ptu.universe.robertsspaceindustries.com (http://ptu.universe.robertsspaceindustries.com/)
+cloudimperiumgames.com
+public.universe.robertsspaceindustries.com
+ptu.universe.robertsspaceindustries.com
 # Star Citizen - дополнительные
 play.star-citizen.su
 star-citizen.su
