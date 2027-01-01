@@ -8,6 +8,7 @@ from pathlib import Path
 LIST_NAME = "to-WG"
 MARKER = "gh-ip"
 MIN_PREFIXES = 50
+TIMEOUT = "30d"
 
 BYPASS = [ipaddress.ip_network(x) for x in (
     "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8",
@@ -65,7 +66,10 @@ print(f"ИТОГО: {len(nets)} -> {len(collapsed)}")
 if len(collapsed) < MIN_PREFIXES:
     sys.exit(f"ОШИБКА: {len(collapsed)} префиксов, меньше {MIN_PREFIXES}. Публикация отменена.")
 
-lines = ["/ip firewall address-list"]
-lines += [f'add list={LIST_NAME} address={n} comment="{MARKER}"' for n in collapsed]
+lines = [
+    f':do {{ /ip firewall address-list add list={LIST_NAME} address={n} comment="{MARKER}" timeout={TIMEOUT} }} on-error={{}}'
+    for n in collapsed
+]
 Path("ips.rsc").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 print("ips.rsc записан")
+
