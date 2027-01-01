@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Собирает ips.rsc для MikroTik из локальных файлов и внешних источников."""
+"""Собирает ips.rsc для MikroTik из локальных файлов и репозитория itdoginfo/allow-domains."""
 import ipaddress
 import re
 import sys
@@ -11,16 +11,19 @@ MARKER = "gh-ip"
 MIN_PREFIXES = 500
 TIMEOUT = "30d"
 
-# Внешние источники подсетей (можно добавлять или убирать ссылки)
+# Прямые ссылки на актуальные подсети из itdoginfo/allow-domains/Subnets
+BASE_URL = "https://githubusercontent.com"
 EXTERNAL_URLS = [
-    # Объединённый список заблокированных подсетей (Antifilter)
-    "https://antifilter.download",
-    # Подсети YouTube / Google (itdoginfo)
-    "https://githubusercontent.com",
-    # Подсети Meta / Instagram / Facebook (itdoginfo)
-    "https://githubusercontent.com",
-    # Подсети Telegram (itdoginfo)
-    "https://githubusercontent.com",
+    f"{BASE_URL}/cloudflare.lst",
+    f"{BASE_URL}/aws.lst",
+    f"{BASE_URL}/digitalocean.lst",
+    f"{BASE_URL}/discord.lst",
+    f"{BASE_URL}/google.lst",
+    f"{BASE_URL}/hetzner.lst",
+    f"{BASE_URL}/meta.lst",
+    f"{BASE_URL}/ovh.lst",
+    f"{BASE_URL}/roblox.lst",
+    f"{BASE_URL}/telegram.lst",
 ]
 
 BYPASS = [ipaddress.ip_network(x) for x in (
@@ -68,7 +71,7 @@ if Path("ips.txt").exists():
 for url in EXTERNAL_URLS:
     try:
         got = from_url(url)
-        print(f"URL {url}: {len(got)} записей")
+        print(f"URL {url.split('/')[-1]}: {len(got)} записей")
         raw += got
     except Exception as e:
         print(f"ОШИБКА загрузки {url}: {e}")
